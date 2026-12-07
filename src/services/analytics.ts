@@ -40,13 +40,12 @@ export function trackLead(params?: LeadTrackingParams): void {
     }
 
     // 2. DataLayer (Google Tag Manager / GA4)
-    if (Array.isArray(window.dataLayer)) {
-      window.dataLayer.push({
-        event: 'lead',
-        ...payload,
-      });
-      console.log('[Analytics] dataLayer lead disparado:', payload);
-    }
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'lead',
+      ...payload,
+    });
+    console.log('[Analytics] dataLayer lead disparado:', payload);
   } catch (error) {
     console.error('[Analytics] Erro ao disparar evento de Lead:', error);
   }
@@ -63,12 +62,11 @@ export function trackCustomEvent(eventName: string, params?: Record<string, any>
       window.fbq('trackCustom', eventName, params || {});
     }
 
-    if (Array.isArray(window.dataLayer)) {
-      window.dataLayer.push({
-        event: eventName,
-        ...(params || {}),
-      });
-    }
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: eventName,
+      ...(params || {}),
+    });
   } catch (error) {
     console.error(`[Analytics] Erro ao disparar evento ${eventName}:`, error);
   }
